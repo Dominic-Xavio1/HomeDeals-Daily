@@ -9,6 +9,7 @@ import {
   Eye,
   EyeOff,
   ImagePlus,
+  KeyRound,
   Loader2,
   Lock,
   LogOut,
@@ -18,8 +19,11 @@ import {
   Trash2,
   X,
 } from "lucide-react";
+import { toast } from "sonner";
 import { ImageWithFallback } from "@/app/components/figma/ImageWithFallback";
+import { Toaster } from "@/app/components/ui/sonner";
 import logoImg from "@/imports/IMG-20260704-WA0001.jpg";
+// import Link from "next/link"
 import {
   formatUsdPrice,
   getPropertyTypeLabel,
@@ -208,6 +212,213 @@ function LoginScreen({ onSuccess }) {
   );
 }
 
+function ChangePasswordModal({ onClose }) {
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    setError("");
+    setSuccess("");
+
+    if (newPassword !== confirmPassword) {
+      setError("New password and confirmation do not match.");
+      return;
+    }
+
+    setSaving(true);
+    try {
+      const response = await fetch("/api/auth/change-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ currentPassword, newPassword }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        setError(data.error || "Failed to change password.");
+        return;
+      }
+
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+      setSuccess("Password changed successfully.");
+    } catch {
+      setError("Network error while changing password.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  const inputClass =
+    "w-full bg-[#111] border border-white/10 text-white px-4 py-3 text-sm outline-none placeholder-white/25 transition-colors focus:border-[#F0A500]";
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4 py-8"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget && !saving) onClose();
+      }}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="change-password-title"
+        className="w-full max-w-md p-6 sm:p-8"
+        style={{
+          background: "#0d0d0d",
+          border: "1px solid rgba(240,165,0,0.22)",
+        }}
+      >
+        <div className="flex items-start justify-between gap-4 mb-6">
+          <div>
+            <div className="flex items-center gap-2 text-[#F0A500] mb-2">
+              <KeyRound size={15} />
+              <span className="text-[10px] tracking-[0.22em] uppercase font-semibold">
+                Account Security
+              </span>
+            </div>
+            <h2
+              id="change-password-title"
+              className="text-white text-xl"
+              style={{ fontFamily: "'google-sans', serif" }}
+            >
+              Change Password
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            disabled={saving}
+            className="text-white/50 hover:text-white disabled:opacity-50"
+            aria-label="Close change password dialog"
+          >
+            <X size={20} />
+          </button>
+        </div>
+
+        <p className="text-white/45 text-sm mb-6">
+          Confirm your current password, then choose a new password of 8 to 128
+          characters.
+        </p>
+
+        {error && (
+          <div
+            role="alert"
+            className="mb-4 px-4 py-3 text-xs text-red-300"
+            style={{
+              background: "rgba(212,24,61,0.12)",
+              border: "1px solid rgba(212,24,61,0.4)",
+            }}
+          >
+            {error}
+          </div>
+        )}
+        {success && (
+          <div
+            role="status"
+            className="mb-4 px-4 py-3 text-xs text-emerald-300"
+            style={{
+              background: "rgba(16,185,129,0.1)",
+              border: "1px solid rgba(16,185,129,0.35)",
+            }}
+          >
+            {success}
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label
+              htmlFor="current-admin-password"
+              className="block text-white/50 text-[10px] tracking-[0.18em] uppercase mb-2"
+            >
+              Current Password
+            </label>
+            <input
+              id="current-admin-password"
+              type="password"
+              autoComplete="current-password"
+              required
+              maxLength={128}
+              value={currentPassword}
+              onChange={(event) => setCurrentPassword(event.target.value)}
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label
+              htmlFor="new-admin-password"
+              className="block text-white/50 text-[10px] tracking-[0.18em] uppercase mb-2"
+            >
+              New Password
+            </label>
+            <input
+              id="new-admin-password"
+              type="password"
+              autoComplete="new-password"
+              required
+              minLength={8}
+              maxLength={128}
+              value={newPassword}
+              onChange={(event) => setNewPassword(event.target.value)}
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label
+              htmlFor="confirm-admin-password"
+              className="block text-white/50 text-[10px] tracking-[0.18em] uppercase mb-2"
+            >
+              Confirm New Password
+            </label>
+            <input
+              id="confirm-admin-password"
+              type="password"
+              autoComplete="new-password"
+              required
+              minLength={8}
+              maxLength={128}
+              value={confirmPassword}
+              onChange={(event) => setConfirmPassword(event.target.value)}
+              className={inputClass}
+            />
+          </div>
+          <div className="flex justify-end gap-3 pt-2">
+            <button
+              type="button"
+              onClick={onClose}
+              disabled={saving}
+              className="px-4 py-2.5 text-[10px] tracking-[0.16em] uppercase font-semibold text-white/60 hover:text-white disabled:opacity-50"
+              style={{ border: "1px solid rgba(255,255,255,0.12)" }}
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={saving}
+              className="px-4 py-2.5 text-[10px] tracking-[0.16em] uppercase font-bold flex items-center gap-2 disabled:opacity-50"
+              style={{ background: G, color: DARK }}
+            >
+              {saving ? (
+                <>
+                  <Loader2 size={13} className="animate-spin" /> Updating...
+                </>
+              ) : (
+                "Update Password"
+              )}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
+
 function DealFormModal({ deal, onClose, onSaved }) {
   const isEditing = Boolean(deal);
   const [form, setForm] = useState(() =>
@@ -336,6 +547,7 @@ function DealFormModal({ deal, onClose, onSaved }) {
       }
 
       onSaved(data.deal);
+      toast.success(isEditing ? "Property updated." : "Property added.");
     } catch {
       setError("Network error while saving listing.");
     } finally {
@@ -732,6 +944,7 @@ export default function AdminDashboardPage() {
   const [statusFilter, setStatusFilter] = useState("all");
 
   const [modalOpen, setModalOpen] = useState(false);
+  const [changePasswordOpen, setChangePasswordOpen] = useState(false);
   const [editingDeal, setEditingDeal] = useState(null);
   const [deletingDeal, setDeletingDeal] = useState(null);
   const [deletingBusy, setDeletingBusy] = useState(false);
@@ -799,6 +1012,11 @@ export default function AdminDashboardPage() {
         setDeals((prev) =>
           prev.map((d) => (d.id === deal.id ? data.deal : d))
         );
+        toast.success(
+          data.deal.is_featured
+            ? "Property marked as featured."
+            : "Property removed from featured."
+        );
       }
     } catch {
       setError("Could not update featured status.");
@@ -819,6 +1037,7 @@ export default function AdminDashboardPage() {
       }
       setDeals((prev) => prev.filter((d) => d.id !== deletingDeal.id));
       setDeletingDeal(null);
+      toast.success("Property deleted.");
     } catch {
       setError("Network error while deleting listing.");
     } finally {
@@ -886,17 +1105,29 @@ export default function AdminDashboardPage() {
               alt="Home Deals Daily"
               className="w-10 h-10 rounded-full object-cover"
             />
-            <div>
+            <Link href='/'>
               <div className="text-white font-bold text-[15px] tracking-wide">
                 Home<span style={{ color: G }}>Deals</span> Admin
               </div>
               <div className="text-white/40 text-[9px] tracking-[0.26em] uppercase">
                 Signed in as {user.username}
+                {user.loginMethod === "master-key" && (
+                  <span className="text-[#F0A500]"> · Master key login</span>
+                )}
               </div>
-            </div>
+            </Link>
           </div>
 
           <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setChangePasswordOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-[11px] tracking-[0.14em] uppercase font-semibold text-white/60 hover:text-white transition-colors"
+              style={{ border: "1px solid rgba(255,255,255,0.12)" }}
+            >
+              <KeyRound size={13} />
+              <span className="hidden sm:inline">Change Password</span>
+            </button>
             <Link
               href="/"
               className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-[11px] tracking-[0.14em] uppercase font-semibold text-white/70 hover:text-white transition-colors"
@@ -924,6 +1155,7 @@ export default function AdminDashboardPage() {
               <LogOut size={13} />
               <span className="hidden sm:inline">Logout</span>
             </button>
+            
           </div>
         </div>
       </header>
@@ -1223,6 +1455,9 @@ export default function AdminDashboardPage() {
           }}
         />
       )}
+      {changePasswordOpen && (
+        <ChangePasswordModal onClose={() => setChangePasswordOpen(false)} />
+      )}
 
       {deletingDeal && (
         <div
@@ -1277,6 +1512,7 @@ export default function AdminDashboardPage() {
           </div>
         </div>
       )}
+      <Toaster position="top-right" duration={2500} />
     </div>
   );
 }

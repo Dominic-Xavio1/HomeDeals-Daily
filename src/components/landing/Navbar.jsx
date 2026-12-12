@@ -5,7 +5,8 @@ import { Menu, Phone, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ImageWithFallback } from "@/app/components/figma/ImageWithFallback";
 import logoImg from "@/imports/IMG-20260704-WA0001.jpg";
-
+import { useRouter } from "next/navigation";
+import Link from 'next/link'
 const NAV_LINKS = [
   { label: "Properties", href: "#properties" },
   { label: "Services", href: "#services" },
@@ -16,7 +17,10 @@ const NAV_LINKS = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-
+  const router = useRouter();
+  const handleAdmin = () => {
+    router.push("/admin");
+  };
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -32,7 +36,7 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10 h-[72px] flex items-center justify-between">
-        <a href="#" className="flex items-center gap-3 flex-shrink-0 group">
+        <a href="/" className="flex items-center gap-3 flex-shrink-0 group cursor-pointer">
           <ImageWithFallback
             src={logoImg}
             alt="Home Deals Daily"
@@ -70,6 +74,13 @@ export default function Navbar() {
           >
             <Phone size={12} strokeWidth={2.5} />
             WhatsApp Us
+          </a>
+          <a
+            href="/admin"
+            className="hidden lg:inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-[11px] tracking-[0.14em] uppercase font-bold bg-[#F5A623] text-[#0B0C0E] hover:bg-[#E09612] transition-colors shadow-[0_0_24px_rgba(245,166,35,0.2)]"
+            onClick={handleAdmin}
+          >
+            Admin Login
           </a>
           <button
             type="button"
@@ -110,6 +121,7 @@ export default function Navbar() {
               >
                 <Phone size={13} /> WhatsApp Us
               </a>
+            
             </div>
           </motion.div>
         )}

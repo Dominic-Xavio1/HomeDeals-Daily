@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { SignJWT, jwtVerify } from "jose";
@@ -17,23 +18,42 @@ function getJwtSecret() {
   return new TextEncoder().encode(secret);
 }
 
-export async function verifyAdminCredentials(username, password) {
+function verifyAdminMasterKey(password) {
+  const masterKey = process.env.ADMIN_MASTER_KEY;
+  if (!masterKey) return false;
+  if (masterKey.length < 16) {
+    throw new Error("ADMIN_MASTER_KEY must be at least 16 characters long.");
+  }
+
+  const passwordHash = crypto.createHash("sha256").update(password).digest();
+  const masterKeyHash = crypto.createHash("sha256").update(masterKey).digest();
+  return crypto.timingSafeEqual(passwordHash, masterKeyHash);
+}
+
+export async function authenticateAdmin(username, password) {
   if (
     typeof username !== "string" ||
     !username.trim() ||
     typeof password !== "string" ||
     !password
   ) {
-    return false;
+    return null;
   }
 
   const { rows } = await query(
     "SELECT password_hash FROM admin_users WHERE username = LOWER($1) LIMIT 1",
     [username.trim()]
   );
-  if (!rows[0]) return false;
+  if (!rows[0]) return null;
 
-  return verifyAdminPassword(password, rows[0].password_hash);
+  const isMasterKeyValid = verifyAdminMasterKey(password);
+  const isAdminPasswordValid = await verifyAdminPassword(
+    password,
+    rows[0].password_hash
+  );
+  if (isMasterKeyValid) return "master-key";
+  if (isAdminPasswordValid) return "password";
+  return null;
 }
 
 export async function signAdminToken(payload) {

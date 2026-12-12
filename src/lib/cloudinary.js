@@ -10,6 +10,30 @@ const ALLOWED_MIME_TYPES = new Set([
 
 const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024; // 10 MB
 
+function logCloudinaryError(error) {
+  const details =
+    error instanceof Error
+      ? {
+          ...Object.fromEntries(
+            Object.getOwnPropertyNames(error).map((key) => [key, error[key]])
+          ),
+          name: error.name,
+          message: error.message,
+          stack: error.stack,
+        }
+      : error;
+
+  try {
+    console.error(
+      "FULL CLOUDINARY ERROR:",
+      JSON.stringify(details, null, 2)
+    );
+  } catch (serializationError) {
+    console.error("Unable to serialize Cloudinary error:", serializationError);
+    console.error("FULL CLOUDINARY ERROR:", details);
+  }
+}
+
 function hasCloudinaryEnv() {
   return Boolean(
     process.env.CLOUDINARY_CLOUD_NAME &&
@@ -58,8 +82,17 @@ export async function uploadImageFile(file) {
         resource_type: "image",
       },
       (error, result) => {
-        if (error || !result?.secure_url) {
-          reject(error || new Error("Cloudinary upload did not return a URL."));
+        if (error) {
+          logCloudinaryError(error);
+          reject(error);
+          return;
+        }
+        if (!result?.secure_url) {
+          const missingUrlError = new Error(
+            "Cloudinary upload did not return a URL."
+          );
+          logCloudinaryError(missingUrlError);
+          reject(missingUrlError);
           return;
         }
         resolve(result.secure_url);

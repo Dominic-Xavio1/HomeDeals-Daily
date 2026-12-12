@@ -6,7 +6,7 @@ import { OrbitControls as ThreeOrbitControls } from "three/examples/jsm/controls
 import ParticleWave from "./ParticleWave";
 import VillaModel, { HOTSPOTS } from "./VillaModel";
 
-function NativeOrbitControls({ setIsInteracting }) {
+function NativeOrbitControls({ isInteracting, setIsInteracting }) {
   const { camera, gl } = useThree();
   const controls = useMemo(() => {
     const instance = new ThreeOrbitControls(camera, gl.domElement);
@@ -34,7 +34,10 @@ function NativeOrbitControls({ setIsInteracting }) {
     };
   }, [controls, setIsInteracting]);
 
-  useFrame((_, delta) => controls.update(delta));
+  useFrame((_, delta) => {
+    controls.autoRotate = !isInteracting;
+    controls.update(delta);
+  });
 
   return null;
 }
@@ -131,7 +134,10 @@ export default function Hero3DStage() {
             />
           </Suspense>
 
-          <NativeOrbitControls setIsInteracting={setIsInteracting} />
+          <NativeOrbitControls
+            isInteracting={isInteracting}
+            setIsInteracting={setIsInteracting}
+          />
         </Canvas>
       </WebGLErrorBoundary>
 
@@ -153,8 +159,14 @@ export default function Hero3DStage() {
                 visibility: "hidden",
                 pointerEvents: "auto",
               }}
-              onMouseEnter={() => setHoveredHotspot(spot.id)}
-              onMouseLeave={() => setHoveredHotspot(null)}
+              onMouseEnter={() => {
+                setHoveredHotspot(spot.id);
+                setIsInteracting(true);
+              }}
+              onMouseLeave={() => {
+                setHoveredHotspot(null);
+                setIsInteracting(false);
+              }}
             >
               <button
                 type="button"

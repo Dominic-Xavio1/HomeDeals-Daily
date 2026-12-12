@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import {
   ADMIN_COOKIE_NAME,
+  authenticateAdmin,
   getAdminCookieOptions,
   signAdminToken,
-  verifyAdminCredentials,
 } from "@/lib/auth";
 
 export async function POST(request) {
@@ -19,8 +19,8 @@ export async function POST(request) {
       );
     }
 
-    const isValid = await verifyAdminCredentials(username, password);
-    if (!isValid) {
+    const loginMethod = await authenticateAdmin(username, password);
+    if (!loginMethod) {
       return NextResponse.json(
         { error: "Invalid username or password." },
         { status: 401 }
@@ -31,11 +31,12 @@ export async function POST(request) {
     const token = await signAdminToken({
       role: "admin",
       username: adminUser,
+      loginMethod,
     });
 
     const response = NextResponse.json({
       authenticated: true,
-      user: { username: adminUser },
+      user: { username: adminUser, loginMethod },
     });
 
     response.cookies.set(ADMIN_COOKIE_NAME, token, getAdminCookieOptions());

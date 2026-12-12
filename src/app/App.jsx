@@ -56,7 +56,7 @@ export default function App() {
       className="relative min-h-screen"
       style={{
         background: "#0B0C0E",
-        fontFamily: "'Jost', sans-serif",
+        fontFamily: "'google-sans', sans-serif",
         color: "#F5F5F0",
       }}
     >

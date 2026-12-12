@@ -9,7 +9,11 @@ export async function GET() {
     }
     return NextResponse.json({
       authenticated: true,
-      user: { username: session.username || "admin" },
+      user: {
+        username: session.username || "admin",
+        loginMethod:
+          session.loginMethod === "master-key" ? "master-key" : null,
+      },
     });
   } catch {
     return NextResponse.json({ authenticated: false, user: null });

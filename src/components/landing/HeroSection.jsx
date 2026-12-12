@@ -57,7 +57,7 @@ export default function HeroSection({ onSearch }) {
               style={{
                 fontSize: "clamp(2.75rem, 5.2vw, 4.75rem)",
                 lineHeight: 1.04,
-                fontFamily: "'Tenor Sans', serif",
+                fontFamily: "'google-sans', sans-serif",
                 fontWeight: 400,
               }}
             >

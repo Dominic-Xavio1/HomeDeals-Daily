@@ -126,6 +126,8 @@
 
   body {
     @apply bg-background text-foreground;
+    height: 100%;
+    margin: 0;
   }
 
   /**
@@ -135,6 +137,7 @@
 
   html {
     font-size: var(--font-size);
+    height: 100%;
   }
 
   h1 {

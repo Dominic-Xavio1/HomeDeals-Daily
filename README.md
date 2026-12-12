@@ -1,11 +1,30 @@
 
-  # Luxury Real Estate Website Design
+# HomeDeals Daily
 
-  This is a code bundle for Luxury Real Estate Website Design. The original project is available at https://www.figma.com/design/tuVRo8WoEBF9GNKh75snYK/Luxury-Real-Estate-Website-Design.
+## Running the app
 
-  ## Running the code
+Install dependencies and start the development server:
 
-  Run `npm i` to install the dependencies.
+```sh
+npm install
+npm run dev
+```
 
-  Run `npm run dev` to start the development server.
+Configure these values in `.env.local` before using the admin dashboard:
+
+- `DATABASE_URL` - PostgreSQL connection string.
+- `JWT_SECRET` - secret of at least 16 characters for signing admin sessions.
+- `ADMIN_PASSWORD` - password used to create the initial admin account.
+- `ADMIN_USERNAME` - optional initial admin username; defaults to `admin`.
+
+Apply the database schema and initialize the admin account:
+
+```sh
+npm run db:migrate
+```
+
+The migration creates the `admin_users` table and stores a salted password hash
+for one admin account. It does not overwrite that account on later runs. Sign in
+at `/admin` using the configured initial credentials. There is no public
+registration or non-admin account.
   

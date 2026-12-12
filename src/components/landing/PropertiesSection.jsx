@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ArrowRight, Bath, Bed, MapPin, Maximize2, Phone, X } from "lucide-react";
 import { motion } from "framer-motion";
 import { ImageWithFallback } from "@/app/components/figma/ImageWithFallback";
@@ -108,16 +109,14 @@ function PropertyCard({ deal, onSelect, index }) {
               </div>
             )}
           </div>
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onSelect();
-            }}
+          <Link
+            href={`/properties/${deal.id}`}
+            prefetch={false}
+            onClick={(e) => e.stopPropagation()}
             className="text-[9px] tracking-[0.18em] uppercase font-bold px-4 py-2 rounded-lg border border-[#F5A623]/70 text-[#F5A623] group-hover:bg-[#F5A623] group-hover:text-[#0B0C0E] transition-colors duration-200 cursor-pointer"
           >
             Details
-          </button>
+          </Link>
         </div>
       </div>
     </motion.div>

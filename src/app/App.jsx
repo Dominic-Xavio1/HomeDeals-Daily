@@ -14,9 +14,9 @@ import TestimonialsSection from "@/components/landing/TestimonialsSection";
 import ContactSection from "@/components/landing/ContactSection";
 import Footer from "@/components/landing/Footer";
 
-export default function App() {
-  const [deals, setDeals] = useState([]);
-  const [loadingDeals, setLoadingDeals] = useState(true);
+export default function App({ initialDeals = [] }) {
+  const [deals, setDeals] = useState(initialDeals);
+  const [loadingDeals, setLoadingDeals] = useState(initialDeals.length === 0);
   const [dealsError, setDealsError] = useState("");
   const [propTab, setPropTab] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
@@ -41,7 +41,9 @@ export default function App() {
   };
 
   useEffect(() => {
-    loadDeals();
+    if (initialDeals.length === 0) {
+      loadDeals();
+    }
   }, []);
 
   const handleHeroSearch = (tab, location) => {

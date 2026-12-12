@@ -1,12 +1,58 @@
 import "../styles/index.css";
+import { SITE_URL } from "@/lib/site-config";
 
 export const metadata = {
-  title: "HomeDeals Daily",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "HomeDeals Daily | Kigali Real Estate",
+    template: "%s | HomeDeals Daily",
+  },
   description:
-    "Offers a sleek, animated platform for high-end real estate in Kigali, enabling users to find, buy, rent, or invest in verified properties easily.",
+    "Explore verified homes, apartments, rentals, and commercial properties in Kigali, Rwanda. Home Deals Daily helps you find, buy, rent, and invest with confidence.",
+  keywords: [
+    "Kigali real estate",
+    "homes for sale in Kigali",
+    "apartments for rent in Kigali",
+    "Rwanda property listings",
+    "commercial property Kigali",
+    "verified homes Kigali",
+    "property investment Rwanda",
+  ],
+  alternates: {
+    canonical: "./",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_RW",
+    url: SITE_URL,
+    siteName: "HomeDeals Daily",
+    title: "HomeDeals Daily | Kigali Real Estate",
+    description:
+      "Explore verified homes, apartments, rentals, and commercial properties in Kigali, Rwanda.",
+    images: [
+      {
+        url: "/logo.jpg",
+        alt: "Home Deals Daily",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "HomeDeals Daily | Kigali Real Estate",
+    description:
+      "Explore verified homes, apartments, rentals, and commercial properties in Kigali, Rwanda.",
+    images: ["/logo.jpg"],
+  },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || "",
+  },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
   },
   icons: {
     icon: [{ url: "/logo.jpg", type: "image/jpeg" }],

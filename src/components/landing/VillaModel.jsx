@@ -91,9 +91,9 @@ export default function VillaModel({ isInteracting, hotspotElementsRef }) {
     }
   });
 
-  const concreteMat = { color: "#181B22", roughness: 0.8, metalness: 0.15 };
-  const darkSlateMat = { color: "#151F2C", roughness: 0.65, metalness: 0.25 };
-  const roofMat = { color: "#1E222B", roughness: 0.55, metalness: 0.3 };
+  const concreteMat = { color: "#C8BBA3", roughness: 0.72, metalness: 0.08 };
+  const darkSlateMat = { color: "#455366", roughness: 0.62, metalness: 0.18 };
+  const roofMat = { color: "#9A8665", roughness: 0.58, metalness: 0.12 };
   const goldMat = {
     color: "#F5A623",
     emissive: "#E09612",
@@ -102,9 +102,9 @@ export default function VillaModel({ isInteracting, hotspotElementsRef }) {
     roughness: 0.22,
   };
   const warmGlowMat = {
-    color: "#F5A623",
+    color: "#FFD9A0",
     emissive: "#F5A623",
-    emissiveIntensity: 1.35,
+    emissiveIntensity: 0.75,
     roughness: 0.2,
   };
   const glassMat = {
@@ -118,7 +118,7 @@ export default function VillaModel({ isInteracting, hotspotElementsRef }) {
   return (
     <group ref={groupRef} position={[0, -0.7, 0]} rotation={[0.04, -0.52, 0]}>
       {/* Architectural wireframe ground grid */}
-      <gridHelper args={[11, 22, "#F5A623", "#262A34"]} position={[0, -0.26, 0]} />
+      <gridHelper args={[11, 22, "#F5A623", "#536176"]} position={[0, -0.26, 0]} />
 
       {/* Main basalt foundation plinth */}
       <mesh position={[0, -0.14, 0]} receiveShadow>
@@ -160,7 +160,7 @@ export default function VillaModel({ isInteracting, hotspotElementsRef }) {
       {[-0.25, 0.05, 0.35].map((zPos, i) => (
         <mesh key={i} position={[-1.45, -0.01 + i * 0.02, 2.1 - i * 0.28]}>
           <boxGeometry args={[1.15, 0.05, 0.24]} />
-          <meshStandardMaterial color="#232732" roughness={0.7} />
+          <meshStandardMaterial color="#A99A80" roughness={0.7} />
         </mesh>
       ))}
 
@@ -186,14 +186,14 @@ export default function VillaModel({ isInteracting, hotspotElementsRef }) {
       {[-0.8, 0.05, 0.9, 1.72].map((xPos, i) => (
         <mesh key={i} position={[xPos, 0.72, 0.92]}>
           <boxGeometry args={[0.04, 1.32, 0.05]} />
-          <meshStandardMaterial color="#0A0B0E" metalness={0.8} roughness={0.3} />
+          <meshStandardMaterial color="#344257" metalness={0.75} roughness={0.28} />
         </mesh>
       ))}
 
       {/* Entrance portal pier & HomeDeals Daily 3D architectural sign */}
       <mesh position={[-1.45, 0.72, 1.32]}>
         <boxGeometry args={[1.45, 1.44, 1.05]} />
-        <meshStandardMaterial color="#13161C" roughness={0.75} />
+        <meshStandardMaterial color="#6F7E8E" roughness={0.75} />
       </mesh>
 
       {/* Brushed gold bezel for brand plaque */}
@@ -250,7 +250,7 @@ export default function VillaModel({ isInteracting, hotspotElementsRef }) {
       {[-0.85, 0.0, 0.85, 1.7, 2.55].map((xPos, i) => (
         <mesh key={i} position={[xPos, 2.22, 1.21]}>
           <boxGeometry args={[0.04, 1.1, 0.05]} />
-          <meshStandardMaterial color="#0A0B0E" metalness={0.8} roughness={0.3} />
+          <meshStandardMaterial color="#344257" metalness={0.75} roughness={0.28} />
         </mesh>
       ))}
 

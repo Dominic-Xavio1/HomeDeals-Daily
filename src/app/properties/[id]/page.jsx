@@ -26,7 +26,7 @@ export async function generateMetadata({ params }) {
   const canonical = `/properties/${deal.id}`;
   const title = `${deal.title} in ${deal.location}`;
   const description = getDescription(deal);
-  const images = deal.image_urls.length ? deal.image_urls : ["/logo.jpg"];
+  const images = deal.image_urls.length ? deal.image_urls : ["/logo1.png"];
 
   return {
     title,
@@ -53,11 +53,11 @@ export default async function PropertyPage({ params }) {
   const deal = await loadDeal(params);
   if (!deal) notFound();
 
-  const images = deal.image_urls.length ? deal.image_urls : ["/logo.jpg"];
+  const images = deal.image_urls.length ? deal.image_urls : ["/logo1.png"];
   const whatsappText = `Hi! I'm interested in "${deal.title}" (${deal.location}) listed at ${formatUsdPrice(deal.price)}${deal.price_period || ""}. Is it still available?`;
 
   return (
-    <main className="min-h-screen bg-[#0B0C0E] text-[#F5F5F0] px-6 py-10 lg:px-10">
+    <main className="min-h-screen bg-[#101827] text-[#F5F5F0] px-6 py-10 lg:px-10">
       <article className="max-w-5xl mx-auto">
         <nav aria-label="Breadcrumb" className="mb-8 text-sm text-white/55">
           <Link href="/" className="hover:text-[#F5A623]">
@@ -88,7 +88,7 @@ export default async function PropertyPage({ params }) {
               key={`${image}-${index}`}
               src={image}
               alt={`${deal.title} property photo ${index + 1}`}
-              className="w-full aspect-[4/3] rounded-xl object-cover bg-[#16181D]"
+              className="w-full aspect-[4/3] rounded-xl object-cover bg-[#1A2535]"
             />
           ))}
         </div>
@@ -140,7 +140,7 @@ export default async function PropertyPage({ params }) {
           href={`https://wa.me/250780367259?text=${encodeURIComponent(whatsappText)}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-8 inline-flex rounded-lg bg-[#F5A623] px-6 py-3 font-semibold text-[#0B0C0E] hover:bg-[#E09612]"
+          className="mt-8 inline-flex rounded-lg bg-[#F5A623] px-6 py-3 font-semibold text-[#101827] hover:bg-[#E09612]"
         >
           Enquire about this property
         </a>

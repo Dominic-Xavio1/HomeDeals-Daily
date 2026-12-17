@@ -8,7 +8,7 @@ import { motion } from "framer-motion";
 const Hero3DStage = dynamic(() => import("./Hero3DStage"), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-full min-h-[420px] lg:min-h-[540px] flex items-center justify-center rounded-2xl bg-[#16181D]/40 border border-white/10">
+    <div className="w-full h-full min-h-[420px] lg:min-h-[540px] flex items-center justify-center rounded-2xl bg-[#1A2535]/40 border border-white/10">
       <div className="flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-white/40">
         <span className="w-2 h-2 rounded-full bg-[#F5A623] animate-pulse" />
         Loading 3D Villa Showcase
@@ -37,17 +37,17 @@ export default function HeroSection({ onSearch }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left / Balanced Hero Typography & AI Studio Command Bar */}
           <div className="lg:col-span-6">
-            <motion.div
+            {/* <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55 }}
-              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#16181D]/80 backdrop-blur-md border border-white/10 mb-7"
+              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#1A2535]/80 backdrop-blur-md border border-white/10 mb-7"
             >
               <Sparkles size={12} className="text-[#F5A623]" />
               <span className="text-[10px] tracking-[0.26em] uppercase font-semibold text-[#F5A623]">
                 Rwanda&apos;s Premier Real Estate Partner
               </span>
-            </motion.div>
+            </motion.div> */}
 
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
@@ -81,7 +81,7 @@ export default function HeroSection({ onSearch }) {
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.28 }}
-              className={`rounded-xl bg-[#16181D]/80 backdrop-blur-md border transition-all duration-300 ${
+              className={`rounded-xl bg-[#1A2535]/80 backdrop-blur-md border transition-all duration-300 ${
                 focused
                   ? "border-[#F5A623]/60 shadow-[0_0_36px_rgba(245,166,35,0.16)]"
                   : "border-white/10 shadow-[0_18px_48px_rgba(0,0,0,0.45)]"
@@ -131,7 +131,7 @@ export default function HeroSection({ onSearch }) {
                 <button
                   type="button"
                   onClick={triggerSearch}
-                  className="flex items-center gap-2 px-5 py-3 rounded-lg text-[10px] tracking-[0.18em] uppercase font-bold bg-[#F5A623] text-[#0B0C0E] hover:bg-[#E09612] transition-colors flex-shrink-0 cursor-pointer"
+                  className="flex items-center gap-2 px-5 py-3 rounded-lg text-[10px] tracking-[0.18em] uppercase font-bold bg-[#F5A623] text-[#101827] hover:bg-[#E09612] transition-colors flex-shrink-0 cursor-pointer"
                 >
                   <Search size={13} /> Search
                 </button>
@@ -144,7 +144,7 @@ export default function HeroSection({ onSearch }) {
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.85, delay: 0.15 }}
-            className="lg:col-span-6 h-[430px] sm:h-[500px] lg:h-[580px] relative rounded-2xl overflow-hidden border border-white/10 bg-[#0B0C0E]/55 backdrop-blur-sm"
+            className="lg:col-span-6 h-[430px] sm:h-[500px] lg:h-[580px] relative rounded-2xl overflow-hidden border border-white/10 bg-[#101827]/55 backdrop-blur-sm"
           >
             <Hero3DStage />
           </motion.div>

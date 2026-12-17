@@ -60,7 +60,7 @@ export default function TestimonialsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.55, delay: i * 0.08 }}
-              className="p-8 rounded-2xl bg-[#16181D]/80 backdrop-blur-md border border-white/10 hover:border-[#F5A623]/35 transition-colors flex flex-col"
+              className="p-8 rounded-2xl bg-[#1A2535]/80 backdrop-blur-md border border-white/10 hover:border-[#F5A623]/35 transition-colors flex flex-col"
             >
               <div className="flex gap-1 mb-6">
                 {[...Array(5)].map((_, idx) => (
@@ -72,7 +72,7 @@ export default function TestimonialsSection() {
               </p>
               <div className="flex items-center gap-3 pt-6 border-t border-white/10">
                 <div
-                  className="w-10 h-10 rounded-lg flex items-center justify-center text-sm font-bold flex-shrink-0 bg-[#F5A623] text-[#0B0C0E]"
+                  className="w-10 h-10 rounded-lg flex items-center justify-center text-sm font-bold flex-shrink-0 bg-[#F5A623] text-[#101827]"
                   style={{ fontFamily: "'Tenor Sans', serif" }}
                 >
                   {t.name.charAt(0)}

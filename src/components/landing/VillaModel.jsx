@@ -55,116 +55,7 @@ function HotspotAnchor({ spot, hotspotElementsRef }) {
 }
 
 function createBrandSignTexture() {
-  const canvas = document.createElement("canvas");
-  canvas.width = 1024;
-  canvas.height = 512;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return new THREE.CanvasTexture(canvas);
-
-  // Obsidian background
-  ctx.fillStyle = "#0B0C0E";
-  ctx.fillRect(0, 0, 1024, 512);
-
-  // Gold perimeter hairline
-  ctx.strokeStyle = "#F5A623";
-  ctx.lineWidth = 8;
-  ctx.strokeRect(18, 18, 988, 476);
-
-  // Rising sun arc behind roof
-  const sunGrad = ctx.createRadialGradient(512, 165, 10, 512, 165, 110);
-  sunGrad.addColorStop(0, "#FFD166");
-  sunGrad.addColorStop(1, "#E09612");
-  ctx.fillStyle = sunGrad;
-  ctx.beginPath();
-  ctx.arc(512, 175, 72, Math.PI, 0);
-  ctx.fill();
-
-  // Sun rays
-  ctx.strokeStyle = "#F5A623";
-  ctx.lineWidth = 5;
-  for (let i = 0; i < 9; i++) {
-    const angle = Math.PI + ((i + 0.5) / 9) * Math.PI;
-    const r1 = 84;
-    const r2 = 112;
-    ctx.beginPath();
-    ctx.moveTo(512 + Math.cos(angle) * r1, 175 + Math.sin(angle) * r1);
-    ctx.lineTo(512 + Math.cos(angle) * r2, 175 + Math.sin(angle) * r2);
-    ctx.stroke();
-  }
-
-  // Pitched white roof + chimney
-  ctx.fillStyle = "#0B0C0E";
-  ctx.beginPath();
-  ctx.moveTo(315, 222);
-  ctx.lineTo(512, 116);
-  ctx.lineTo(709, 222);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.strokeStyle = "#FFFFFF";
-  ctx.lineWidth = 14;
-  ctx.lineJoin = "round";
-  ctx.beginPath();
-  ctx.moveTo(300, 226);
-  ctx.lineTo(512, 112);
-  ctx.lineTo(724, 226);
-  ctx.stroke();
-
-  // Chimney
-  ctx.fillStyle = "#FFFFFF";
-  ctx.fillRect(610, 134, 24, 42);
-
-  // 4-pane window under apex
-  ctx.fillStyle = "#F5A623";
-  ctx.fillRect(492, 164, 16, 16);
-  ctx.fillRect(514, 164, 16, 16);
-  ctx.fillRect(492, 186, 16, 16);
-  ctx.fillRect(514, 186, 16, 16);
-
-  // Gold swoosh line
-  ctx.strokeStyle = "#F5A623";
-  ctx.lineWidth = 5;
-  ctx.beginPath();
-  ctx.moveTo(280, 250);
-  ctx.quadraticCurveTo(512, 226, 744, 248);
-  ctx.stroke();
-
-  // Hanging % deal badge on right roof slope
-  ctx.save();
-  ctx.translate(718, 250);
-  ctx.rotate(0.22);
-  ctx.fillStyle = "#D93829";
-  ctx.beginPath();
-  ctx.roundRect(-28, -16, 56, 72, 10);
-  ctx.fill();
-  ctx.fillStyle = "#FFFFFF";
-  ctx.font = "bold 36px sans-serif";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText("%", 0, 24);
-  ctx.restore();
-
-  // Brand title: HomeDeals
-  ctx.textBaseline = "alphabetic";
-  ctx.font = "700 94px sans-serif";
-  ctx.textAlign = "right";
-  ctx.fillStyle = "#FFFFFF";
-  ctx.fillText("Home", 506, 366);
-  ctx.textAlign = "left";
-  ctx.fillStyle = "#F5A623";
-  ctx.fillText("Deals", 510, 366);
-
-  // DAILY subtitle with gold side rules
-  ctx.fillStyle = "#E5E7EB";
-  ctx.font = "600 38px sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillText("D A I L Y", 512, 434);
-
-  ctx.fillStyle = "#F5A623";
-  ctx.fillRect(260, 420, 120, 4);
-  ctx.fillRect(644, 420, 120, 4);
-
-  const texture = new THREE.CanvasTexture(canvas);
+  const texture = new THREE.TextureLoader().load("/logo1.png");
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 8;
   texture.needsUpdate = true;
@@ -201,7 +92,7 @@ export default function VillaModel({ isInteracting, hotspotElementsRef }) {
   });
 
   const concreteMat = { color: "#181B22", roughness: 0.8, metalness: 0.15 };
-  const darkSlateMat = { color: "#111318", roughness: 0.65, metalness: 0.25 };
+  const darkSlateMat = { color: "#151F2C", roughness: 0.65, metalness: 0.25 };
   const roofMat = { color: "#1E222B", roughness: 0.55, metalness: 0.3 };
   const goldMat = {
     color: "#F5A623",
@@ -307,13 +198,13 @@ export default function VillaModel({ isInteracting, hotspotElementsRef }) {
 
       {/* Brushed gold bezel for brand plaque */}
       <mesh position={[-1.45, 0.84, 1.86]}>
-        <boxGeometry args={[1.22, 0.64, 0.04]} />
+        <boxGeometry args={[0.66, 0.66, 0.04]} />
         <meshStandardMaterial {...goldMat} />
       </mesh>
 
       {/* Crisp HomeDeals Daily textured architectural sign */}
       <mesh position={[-1.45, 0.84, 1.885]}>
-        <planeGeometry args={[1.16, 0.58]} />
+        <planeGeometry args={[0.58, 0.58]} />
         <meshStandardMaterial
           map={brandTexture}
           emissiveMap={brandTexture}

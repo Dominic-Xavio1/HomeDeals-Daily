@@ -11,8 +11,8 @@ const websiteStructuredData = {
       "@id": `${SITE_URL}/#business`,
       name: "Home Deals Daily",
       url: SITE_URL,
-      logo: `${SITE_URL}/logo.jpg`,
-      image: `${SITE_URL}/logo.jpg`,
+      logo: `${SITE_URL}/logo_name.png`,
+      image: `${SITE_URL}/logo_name.png`,
       description:
         "Verified residential and commercial property listings, sales, and rentals in Kigali, Rwanda.",
       telephone: "+250780367259",

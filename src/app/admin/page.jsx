@@ -22,7 +22,6 @@ import {
 import { toast } from "sonner";
 import { ImageWithFallback } from "@/app/components/figma/ImageWithFallback";
 import { Toaster } from "@/app/components/ui/sonner";
-import logoImg from "@/imports/IMG-20260704-WA0001.jpg";
 // import Link from "next/link"
 import {
   formatUsdPrice,
@@ -82,7 +81,7 @@ function LoginScreen({ onSuccess }) {
   }
 
   const inputClass =
-    "w-full bg-[#111] border text-white px-4 py-3 text-sm outline-none placeholder-white/25 transition-colors focus:border-[#F0A500]";
+    "w-full bg-[#141E2D] border text-white px-4 py-3 text-sm outline-none placeholder-white/25 transition-colors focus:border-[#F0A500]";
 
   return (
     <div
@@ -99,7 +98,7 @@ function LoginScreen({ onSuccess }) {
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-3">
             <ImageWithFallback
-              src={logoImg}
+              src="/logo1.png"
               alt="Home Deals Daily"
               className="w-10 h-10 rounded-full object-cover"
             />
@@ -255,7 +254,7 @@ function ChangePasswordModal({ onClose }) {
   }
 
   const inputClass =
-    "w-full bg-[#111] border border-white/10 text-white px-4 py-3 text-sm outline-none placeholder-white/25 transition-colors focus:border-[#F0A500]";
+    "w-full bg-[#141E2D] border border-white/10 text-white px-4 py-3 text-sm outline-none placeholder-white/25 transition-colors focus:border-[#F0A500]";
 
   return (
     <div
@@ -556,7 +555,7 @@ function DealFormModal({ deal, onClose, onSaved }) {
   }
 
   const inputClass =
-    "w-full bg-[#111] border text-white px-3.5 py-2.5 text-sm outline-none placeholder-white/25 focus:border-[#F0A500] transition-colors";
+    "w-full bg-[#141E2D] border text-white px-3.5 py-2.5 text-sm outline-none placeholder-white/25 focus:border-[#F0A500] transition-colors";
   const labelClass =
     "block text-white/45 text-[10px] tracking-[0.2em] uppercase mb-1.5";
 
@@ -775,7 +774,7 @@ function DealFormModal({ deal, onClose, onSaved }) {
             />
           </div>
 
-          <div className="flex items-center justify-between p-4" style={{ background: "#111", border: "1px solid rgba(255,255,255,0.08)" }}>
+          <div className="flex items-center justify-between p-4" style={{ background: "#141E2D", border: "1px solid rgba(255,255,255,0.08)" }}>
             <div>
               <div className="text-white text-sm font-medium">Featured Listing</div>
               <div className="text-white/40 text-xs">
@@ -802,7 +801,7 @@ function DealFormModal({ deal, onClose, onSaved }) {
             <label
               className="flex flex-col items-center justify-center p-6 cursor-pointer transition-colors hover:border-[#F0A500]"
               style={{
-                background: "#111",
+                background: "#141E2D",
                 border: "1px dashed rgba(240,165,0,0.35)",
               }}
             >
@@ -846,7 +845,7 @@ function DealFormModal({ deal, onClose, onSaved }) {
                 {form.existingImageUrls.map((url, idx) => (
                   <div
                     key={`existing-${idx}-${url}`}
-                    className="relative group aspect-square overflow-hidden bg-[#111]"
+                    className="relative group aspect-square overflow-hidden bg-[#141E2D]"
                     style={{ border: "1px solid rgba(255,255,255,0.1)" }}
                   >
                     <ImageWithFallback
@@ -867,7 +866,7 @@ function DealFormModal({ deal, onClose, onSaved }) {
                 {newFiles.map((item, idx) => (
                   <div
                     key={`new-${idx}-${item.preview}`}
-                    className="relative group aspect-square overflow-hidden bg-[#111]"
+                    className="relative group aspect-square overflow-hidden bg-[#141E2D]"
                     style={{ border: `1px solid ${G}` }}
                   >
                     <img
@@ -1101,7 +1100,7 @@ export default function AdminDashboardPage() {
         <div className="max-w-7xl mx-auto px-6 lg:px-10 h-[72px] flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <ImageWithFallback
-              src={logoImg}
+              src="/logo1.png"
               alt="Home Deals Daily"
               className="w-10 h-10 rounded-full object-cover"
             />
@@ -1201,7 +1200,7 @@ export default function AdminDashboardPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search listings by title, location, or tag..."
-              className="w-full bg-[#111] border text-white pl-10 pr-4 py-2.5 text-sm outline-none placeholder-white/25 focus:border-[#F0A500]"
+              className="w-full bg-[#141E2D] border text-white pl-10 pr-4 py-2.5 text-sm outline-none placeholder-white/25 focus:border-[#F0A500]"
               style={{ borderColor: "rgba(255,255,255,0.1)" }}
             />
           </div>
@@ -1209,7 +1208,7 @@ export default function AdminDashboardPage() {
             <select
               value={typeFilter}
               onChange={(e) => setTypeFilter(e.target.value)}
-              className="bg-[#111] border text-white px-3.5 py-2.5 text-xs uppercase tracking-wider outline-none focus:border-[#F0A500]"
+              className="bg-[#141E2D] border text-white px-3.5 py-2.5 text-xs uppercase tracking-wider outline-none focus:border-[#F0A500]"
               style={{ borderColor: "rgba(255,255,255,0.1)" }}
             >
               <option value="all">All Types</option>
@@ -1220,7 +1219,7 @@ export default function AdminDashboardPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="bg-[#111] border text-white px-3.5 py-2.5 text-xs uppercase tracking-wider outline-none focus:border-[#F0A500]"
+              className="bg-[#141E2D] border text-white px-3.5 py-2.5 text-xs uppercase tracking-wider outline-none focus:border-[#F0A500]"
               style={{ borderColor: "rgba(255,255,255,0.1)" }}
             >
               <option value="all">All Statuses</option>
@@ -1318,9 +1317,9 @@ export default function AdminDashboardPage() {
                   >
                     <td className="py-4 px-5">
                       <div className="flex items-center gap-3.5 min-w-[240px]">
-                        <div className="w-16 h-12 bg-[#111] flex-shrink-0 overflow-hidden">
+                        <div className="w-16 h-12 bg-[#141E2D] flex-shrink-0 overflow-hidden">
                           <ImageWithFallback
-                            src={deal.image_urls?.[0] || "/logo.jpg"}
+                            src={deal.image_urls?.[0] || "/logo1.png"}
                             alt={deal.title}
                             className="w-full h-full object-cover"
                           />

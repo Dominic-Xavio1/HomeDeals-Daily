@@ -25,7 +25,7 @@ function PropertyCard({ deal, onSelect, index }) {
   } = deal;
 
   const typeLabel = getPropertyTypeLabel(property_type);
-  const primaryImage = image_urls?.[0] || "/logo.jpg";
+  const primaryImage = image_urls?.[0] || "/logo1.png";
   const hasDiscount =
     original_price !== null &&
     original_price !== undefined &&
@@ -38,9 +38,9 @@ function PropertyCard({ deal, onSelect, index }) {
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.5, delay: (index % 3) * 0.07 }}
       onClick={onSelect}
-      className="group rounded-2xl overflow-hidden cursor-pointer bg-[#16181D]/80 backdrop-blur-md border border-white/10 hover:border-[#F5A623]/45 hover:-translate-y-1 transition-all duration-300 shadow-[0_18px_40px_rgba(0,0,0,0.35)]"
+      className="group rounded-2xl overflow-hidden cursor-pointer bg-[#1A2535]/80 backdrop-blur-md border border-white/10 hover:border-[#F5A623]/45 hover:-translate-y-1 transition-all duration-300 shadow-[0_18px_40px_rgba(0,0,0,0.35)]"
     >
-      <div className="relative h-[220px] overflow-hidden bg-[#0B0C0E]">
+      <div className="relative h-[220px] overflow-hidden bg-[#101827]">
         <ImageWithFallback
           src={primaryImage}
           alt={title}
@@ -48,12 +48,12 @@ function PropertyCard({ deal, onSelect, index }) {
         />
         <div className="absolute inset-0 bg-black/20 group-hover:bg-black/35 transition-colors duration-300" />
         <div className="absolute top-4 left-4">
-          <span className="text-[9px] tracking-[0.2em] uppercase font-bold px-2.5 py-1 rounded bg-[#F5A623] text-[#0B0C0E]">
+          <span className="text-[9px] tracking-[0.2em] uppercase font-bold px-2.5 py-1 rounded bg-[#F5A623] text-[#101827]">
             {tag}
           </span>
         </div>
         <div className="absolute top-4 right-4">
-          <span className="text-[9px] tracking-[0.2em] uppercase font-bold px-2.5 py-1 rounded text-white bg-[#0B0C0E]/80 backdrop-blur-sm border border-white/15">
+          <span className="text-[9px] tracking-[0.2em] uppercase font-bold px-2.5 py-1 rounded text-white bg-[#101827]/80 backdrop-blur-sm border border-white/15">
             {typeLabel}
           </span>
         </div>
@@ -113,7 +113,7 @@ function PropertyCard({ deal, onSelect, index }) {
             href={`/properties/${deal.id}`}
             prefetch={false}
             onClick={(e) => e.stopPropagation()}
-            className="text-[9px] tracking-[0.18em] uppercase font-bold px-4 py-2 rounded-lg border border-[#F5A623]/70 text-[#F5A623] group-hover:bg-[#F5A623] group-hover:text-[#0B0C0E] transition-colors duration-200 cursor-pointer"
+            className="text-[9px] tracking-[0.18em] uppercase font-bold px-4 py-2 rounded-lg border border-[#F5A623]/70 text-[#F5A623] group-hover:bg-[#F5A623] group-hover:text-[#101827] transition-colors duration-200 cursor-pointer"
           >
             Details
           </Link>
@@ -124,7 +124,7 @@ function PropertyCard({ deal, onSelect, index }) {
 }
 
 export function PropertyDetailModal({ deal, onClose }) {
-  const images = deal.image_urls?.length ? deal.image_urls : ["/logo.jpg"];
+  const images = deal.image_urls?.length ? deal.image_urls : ["/logo1.png"];
   const [activeIdx, setActiveIdx] = useState(0);
   const hasDiscount =
     deal.original_price !== null &&
@@ -141,10 +141,10 @@ export function PropertyDetailModal({ deal, onClose }) {
         initial={{ opacity: 0, scale: 0.96, y: 12 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.22 }}
-        className="w-full max-w-3xl my-8 overflow-hidden rounded-2xl bg-[#16181D] border border-white/15 shadow-2xl"
+        className="w-full max-w-3xl my-8 overflow-hidden rounded-2xl bg-[#1A2535] border border-white/15 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="relative h-[300px] sm:h-[380px] bg-[#0B0C0E]">
+        <div className="relative h-[300px] sm:h-[380px] bg-[#101827]">
           <ImageWithFallback
             src={images[activeIdx]}
             alt={deal.title}
@@ -153,23 +153,23 @@ export function PropertyDetailModal({ deal, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center bg-[#0B0C0E]/80 backdrop-blur-md border border-white/15 text-white hover:text-[#F5A623] transition-colors cursor-pointer"
+            className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center bg-[#101827]/80 backdrop-blur-md border border-white/15 text-white hover:text-[#F5A623] transition-colors cursor-pointer"
             aria-label="Close property details"
           >
             <X size={18} />
           </button>
           <div className="absolute top-4 left-4 flex gap-2">
-            <span className="text-[10px] tracking-[0.2em] uppercase font-bold px-3 py-1 rounded bg-[#F5A623] text-[#0B0C0E]">
+            <span className="text-[10px] tracking-[0.2em] uppercase font-bold px-3 py-1 rounded bg-[#F5A623] text-[#101827]">
               {deal.tag}
             </span>
-            <span className="text-[10px] tracking-[0.2em] uppercase font-bold px-3 py-1 rounded text-white bg-[#0B0C0E]/85 backdrop-blur-sm border border-white/10">
+            <span className="text-[10px] tracking-[0.2em] uppercase font-bold px-3 py-1 rounded text-white bg-[#101827]/85 backdrop-blur-sm border border-white/10">
               {getPropertyTypeLabel(deal.property_type)}
             </span>
           </div>
         </div>
 
         {images.length > 1 && (
-          <div className="flex gap-2 p-3 overflow-x-auto bg-[#0B0C0E] border-b border-white/10">
+          <div className="flex gap-2 p-3 overflow-x-auto bg-[#101827] border-b border-white/10">
             {images.map((img, i) => (
               <button
                 key={`${img}-${i}`}
@@ -254,7 +254,7 @@ export function PropertyDetailModal({ deal, onClose }) {
               href={`https://wa.me/250780367259?text=${encodeURIComponent(whatsappText)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 py-3.5 px-6 rounded-lg text-[11px] tracking-[0.18em] uppercase font-bold flex items-center justify-center gap-2 bg-[#F5A623] text-[#0B0C0E] hover:bg-[#E09612] transition-colors"
+              className="flex-1 py-3.5 px-6 rounded-lg text-[11px] tracking-[0.18em] uppercase font-bold flex items-center justify-center gap-2 bg-[#F5A623] text-[#101827] hover:bg-[#E09612] transition-colors"
             >
               <Phone size={13} /> Enquire on WhatsApp
             </a>
@@ -329,7 +329,7 @@ export default function PropertiesSection({
           </div>
 
           <div className="flex flex-col items-start md:items-end gap-3">
-            <div className="flex gap-1 p-1 rounded-xl bg-[#16181D]/80 backdrop-blur-md border border-white/10 self-start md:self-auto flex-shrink-0">
+            <div className="flex gap-1 p-1 rounded-xl bg-[#1A2535]/80 backdrop-blur-md border border-white/10 self-start md:self-auto flex-shrink-0">
               {PROP_TABS.map((t) => {
                 const active = tab === t;
                 return (
@@ -339,7 +339,7 @@ export default function PropertiesSection({
                     onClick={() => setTab(t)}
                     className={`relative px-4 py-2 rounded-lg text-[10px] tracking-[0.18em] uppercase font-semibold transition-colors cursor-pointer ${
                       active
-                        ? "text-[#0B0C0E]"
+                        ? "text-[#101827]"
                         : "text-white/50 hover:text-white/80"
                     }`}
                   >
@@ -374,7 +374,7 @@ export default function PropertiesSection({
             {[0, 1, 2].map((idx) => (
               <div
                 key={idx}
-                className="animate-pulse rounded-2xl overflow-hidden bg-[#16181D]/60 border border-white/10"
+                className="animate-pulse rounded-2xl overflow-hidden bg-[#1A2535]/60 border border-white/10"
               >
                 <div className="h-[220px] bg-white/[0.04]" />
                 <div className="p-6 space-y-4">
@@ -387,7 +387,7 @@ export default function PropertiesSection({
             ))}
           </div>
         ) : error ? (
-          <div className="p-10 text-center rounded-2xl bg-[#16181D]/80 backdrop-blur-md border border-[#F5A623]/25">
+          <div className="p-10 text-center rounded-2xl bg-[#1A2535]/80 backdrop-blur-md border border-[#F5A623]/25">
             <p
               className="text-white text-base mb-2"
               style={{ fontFamily: "'Tenor Sans', serif" }}
@@ -398,13 +398,13 @@ export default function PropertiesSection({
             <button
               type="button"
               onClick={onRetry}
-              className="px-6 py-2.5 rounded-lg text-[10px] tracking-[0.18em] uppercase font-bold bg-[#F5A623] text-[#0B0C0E] hover:bg-[#E09612] transition-colors cursor-pointer"
+              className="px-6 py-2.5 rounded-lg text-[10px] tracking-[0.18em] uppercase font-bold bg-[#F5A623] text-[#101827] hover:bg-[#E09612] transition-colors cursor-pointer"
             >
               Retry
             </button>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="p-12 text-center rounded-2xl bg-[#16181D]/80 backdrop-blur-md border border-white/10">
+          <div className="p-12 text-center rounded-2xl bg-[#1A2535]/80 backdrop-blur-md border border-white/10">
             <p
               className="text-white text-lg mb-2"
               style={{ fontFamily: "'Tenor Sans', serif" }}
@@ -433,7 +433,7 @@ export default function PropertiesSection({
         <div className="mt-14 flex justify-center">
           <a
             href="#contact"
-            className="inline-flex items-center gap-3 px-9 py-4 rounded-xl text-[11px] tracking-[0.18em] uppercase font-semibold border border-[#F5A623]/40 bg-[#16181D]/70 backdrop-blur-md text-white hover:bg-[#F5A623] hover:text-[#0B0C0E] hover:border-[#F5A623] transition-all duration-200"
+            className="inline-flex items-center gap-3 px-9 py-4 rounded-xl text-[11px] tracking-[0.18em] uppercase font-semibold border border-[#F5A623]/40 bg-[#1A2535]/70 backdrop-blur-md text-white hover:bg-[#F5A623] hover:text-[#101827] hover:border-[#F5A623] transition-all duration-200"
           >
             Enquire About All Properties <ArrowRight size={13} />
           </a>

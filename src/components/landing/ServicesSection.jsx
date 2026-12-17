@@ -70,10 +70,10 @@ export default function ServicesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.55, delay: i * 0.08 }}
-              className="group p-7 rounded-2xl bg-[#16181D]/80 backdrop-blur-md border border-white/10 hover:border-[#F5A623]/45 transition-all duration-300 flex flex-col justify-between"
+              className="group p-7 rounded-2xl bg-[#1A2535]/80 backdrop-blur-md border border-white/10 hover:border-[#F5A623]/45 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
-                <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-6 border border-white/10 bg-[#0B0C0E]/70 group-hover:border-[#F5A623]/50 transition-colors">
+                <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-6 border border-white/10 bg-[#101827]/70 group-hover:border-[#F5A623]/50 transition-colors">
                   <Icon
                     size={20}
                     className="text-white/60 group-hover:text-[#F5A623] transition-colors"

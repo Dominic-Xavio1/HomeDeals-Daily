@@ -2,19 +2,18 @@
 
 import { ChevronUp, Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { ImageWithFallback } from "@/app/components/figma/ImageWithFallback";
-import logoImg from "@/imports/IMG-20260704-WA0001.jpg";
 
 export default function Footer() {
   const scrollTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
   return (
-    <footer className="relative z-10 bg-[#0B0C0E]/95 border-t border-white/10">
+    <footer className="relative z-10 bg-[#101827]/95 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-14">
           <div className="md:col-span-5">
             <div className="flex items-center gap-3 mb-5">
               <ImageWithFallback
-                src={logoImg}
+                src='/logo_name.png'
                 alt="Home Deals Daily logo"
                 className="w-12 h-12 rounded-full object-cover ring-1 ring-[#F5A623]/30"
               />
@@ -100,7 +99,7 @@ export default function Footer() {
                   href="https://wa.me/250780367259"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-[10px] tracking-[0.16em] uppercase font-bold bg-[#F5A623] text-[#0B0C0E] hover:bg-[#E09612] transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-[10px] tracking-[0.16em] uppercase font-bold bg-[#F5A623] text-[#101827] hover:bg-[#E09612] transition-colors"
                 >
                   <Phone size={11} /> WhatsApp Now
                 </a>
@@ -116,7 +115,7 @@ export default function Footer() {
           <button
             type="button"
             onClick={scrollTop}
-            className="w-9 h-9 rounded-lg flex items-center justify-center text-white/45 border border-white/15 hover:bg-[#F5A623] hover:text-[#0B0C0E] hover:border-[#F5A623] transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-lg flex items-center justify-center text-white/45 border border-white/15 hover:bg-[#F5A623] hover:text-[#101827] hover:border-[#F5A623] transition-colors cursor-pointer"
             aria-label="Back to top"
           >
             <ChevronUp size={16} />

@@ -72,7 +72,7 @@ export default function StatsBar() {
 
   return (
     <section ref={ref} className="relative z-10 px-6 lg:px-10 py-6">
-      <div className="max-w-7xl mx-auto rounded-2xl bg-[#16181D]/80 backdrop-blur-md border border-white/10 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
+      <div className="max-w-7xl mx-auto rounded-2xl bg-[#1A2535]/80 backdrop-blur-md border border-white/10 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
         {STATS.map((stat, i) => (
           <StatItem key={stat.label} {...stat} run={inView} index={i} />
         ))}

@@ -26,7 +26,7 @@ export default function ContactSection() {
   };
 
   const inputClass =
-    "w-full rounded-lg bg-[#0B0C0E]/70 border border-white/10 text-white px-4 py-3 text-sm outline-none placeholder-white/25 transition-all duration-200 focus:border-[#F5A623] focus:ring-1 focus:ring-[#F5A623]/35";
+    "w-full rounded-lg bg-[#101827]/70 border border-white/10 text-white px-4 py-3 text-sm outline-none placeholder-white/25 transition-all duration-200 focus:border-[#F5A623] focus:ring-1 focus:ring-[#F5A623]/35";
 
   return (
     <section id="contact" className="relative z-10 py-24 px-6 lg:px-10">
@@ -64,7 +64,7 @@ export default function ContactSection() {
 
           <div className="space-y-6">
             <a href="tel:+250780367259" className="flex items-center gap-4 group">
-              <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 bg-[#F5A623] text-[#0B0C0E]">
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 bg-[#F5A623] text-[#101827]">
                 <Phone size={17} />
               </div>
               <div>
@@ -84,7 +84,7 @@ export default function ContactSection() {
               href="mailto:homedealsdaily@gmail.com"
               className="flex items-center gap-4 group"
             >
-              <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 border border-[#F5A623]/40 bg-[#16181D]/80 text-[#F5A623]">
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 border border-[#F5A623]/40 bg-[#1A2535]/80 text-[#F5A623]">
                 <Mail size={17} />
               </div>
               <div>
@@ -101,7 +101,7 @@ export default function ContactSection() {
             </a>
 
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 border border-white/10 bg-[#16181D]/80 text-white/50">
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 border border-white/10 bg-[#1A2535]/80 text-white/50">
                 <MapPin size={17} />
               </div>
               <div>
@@ -136,7 +136,7 @@ export default function ContactSection() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-5 py-3 rounded-lg text-[10px] tracking-[0.18em] uppercase font-semibold border border-white/10 bg-[#16181D]/80 backdrop-blur-md text-white/60 hover:bg-[#F5A623] hover:text-[#0B0C0E] hover:border-[#F5A623] transition-all duration-200"
+                className="flex items-center gap-2 px-5 py-3 rounded-lg text-[10px] tracking-[0.18em] uppercase font-semibold border border-white/10 bg-[#1A2535]/80 backdrop-blur-md text-white/60 hover:bg-[#F5A623] hover:text-[#101827] hover:border-[#F5A623] transition-all duration-200"
               >
                 <Icon size={13} /> {label}
               </a>
@@ -152,7 +152,7 @@ export default function ContactSection() {
         >
           <form
             onSubmit={submit}
-            className="p-7 sm:p-8 rounded-2xl space-y-5 bg-[#16181D]/80 backdrop-blur-md border border-white/10 shadow-[0_24px_64px_rgba(0,0,0,0.45)]"
+            className="p-7 sm:p-8 rounded-2xl space-y-5 bg-[#1A2535]/80 backdrop-blur-md border border-white/10 shadow-[0_24px_64px_rgba(0,0,0,0.45)]"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -217,7 +217,7 @@ export default function ContactSection() {
                   "Airbnb Management",
                   "Real Estate Consultation",
                 ].map((o) => (
-                  <option key={o} value={o} className="bg-[#16181D]">
+                  <option key={o} value={o} className="bg-[#1A2535]">
                     {o}
                   </option>
                 ))}
@@ -240,7 +240,7 @@ export default function ContactSection() {
 
             <button
               type="submit"
-              className="w-full py-4 rounded-xl text-[11px] tracking-[0.2em] uppercase font-bold flex items-center justify-center gap-2.5 bg-[#F5A623] text-[#0B0C0E] hover:bg-[#E09612] transition-colors cursor-pointer"
+              className="w-full py-4 rounded-xl text-[11px] tracking-[0.2em] uppercase font-bold flex items-center justify-center gap-2.5 bg-[#F5A623] text-[#101827] hover:bg-[#E09612] transition-colors cursor-pointer"
             >
               <Phone size={13} /> Send via WhatsApp
             </button>

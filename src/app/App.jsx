@@ -57,7 +57,7 @@ export default function App({ initialDeals = [] }) {
     <div
       className="relative min-h-screen"
       style={{
-        background: "#0B0C0E",
+        background: "#101827",
         fontFamily: "'google-sans', sans-serif",
         color: "#F5F5F0",
       }}
@@ -66,12 +66,12 @@ export default function App({ initialDeals = [] }) {
         html { scroll-behavior: smooth; }
         * { box-sizing: border-box; }
         ::-webkit-scrollbar { width: 4px; }
-        ::-webkit-scrollbar-track { background: #0B0C0E; }
+        ::-webkit-scrollbar-track { background: #101827; }
         ::-webkit-scrollbar-thumb { background: #F5A623; border-radius: 2px; }
         ::selection { background: rgba(245,166,35,0.28); color: #F5F5F0; }
         input:-webkit-autofill,
         input:-webkit-autofill:focus {
-          -webkit-box-shadow: 0 0 0 1000px #16181D inset;
+          -webkit-box-shadow: 0 0 0 1000px #1A2535 inset;
           -webkit-text-fill-color: #F5F5F0;
         }
       `}</style>

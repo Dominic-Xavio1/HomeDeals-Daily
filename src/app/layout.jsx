@@ -31,7 +31,7 @@ export const metadata = {
       "Explore verified homes, apartments, rentals, and commercial properties in Kigali, Rwanda.",
     images: [
       {
-        url: "/logo.jpg",
+        url: "/logo_name.png",
         alt: "Home Deals Daily",
       },
     ],
@@ -41,7 +41,7 @@ export const metadata = {
     title: "HomeDeals Daily | Kigali Real Estate",
     description:
       "Explore verified homes, apartments, rentals, and commercial properties in Kigali, Rwanda.",
-    images: ["/logo.jpg"],
+    images: ["/logo_name.png"],
   },
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION || "",
@@ -55,7 +55,7 @@ export const metadata = {
     },
   },
   icons: {
-    icon: [{ url: "/logo.jpg", type: "image/jpeg" }],
+    icon: [{ url: "/logo1.png", type: "image/png" }],
   },
 };
 

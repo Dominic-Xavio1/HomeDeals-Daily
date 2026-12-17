@@ -48,7 +48,7 @@ export default function AboutSection() {
             {HIGHLIGHTS.map((item) => (
               <div key={item} className="flex items-center gap-4">
                 <div className="w-5 h-5 rounded flex items-center justify-center flex-shrink-0 bg-[#F5A623]">
-                  <Check size={12} className="text-[#0B0C0E]" strokeWidth={3} />
+                  <Check size={12} className="text-[#101827]" strokeWidth={3} />
                 </div>
                 <span className="text-white/75 text-sm">{item}</span>
               </div>
@@ -59,7 +59,7 @@ export default function AboutSection() {
             href="https://wa.me/250780367259"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl text-[11px] tracking-[0.16em] uppercase font-bold bg-[#F5A623] text-[#0B0C0E] hover:bg-[#E09612] transition-colors"
+            className="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl text-[11px] tracking-[0.16em] uppercase font-bold bg-[#F5A623] text-[#101827] hover:bg-[#E09612] transition-colors"
           >
             <Phone size={13} /> Talk to an Expert
           </a>
@@ -83,7 +83,7 @@ export default function AboutSection() {
             />
           </div>
 
-          <div className="absolute -bottom-6 -left-6 p-6 rounded-2xl bg-[#16181D]/90 backdrop-blur-md border border-[#F5A623]/35 hidden md:block min-w-[210px] shadow-2xl">
+          <div className="absolute -bottom-6 -left-6 p-6 rounded-2xl bg-[#1A2535]/90 backdrop-blur-md border border-[#F5A623]/35 hidden md:block min-w-[210px] shadow-2xl">
             <div
               className="text-[2.5rem] font-bold leading-none mb-1 text-[#F5A623]"
               style={{ fontFamily: "'Tenor Sans', serif" }}

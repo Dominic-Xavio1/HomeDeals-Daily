@@ -100,7 +100,7 @@ export default function Hero3DStage() {
     >
       <WebGLErrorBoundary
         fallback={
-          <div className="w-full h-full flex items-center justify-center rounded-2xl bg-[#16181D]/60 border border-white/10">
+          <div className="w-full h-full flex items-center justify-center rounded-2xl bg-[#1A2535]/60 border border-white/10">
             <span className="text-xs tracking-[0.2em] uppercase text-white/40">
               3D Showcase Unavailable
             </span>
@@ -114,7 +114,7 @@ export default function Hero3DStage() {
           gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
           onPointerMissed={() => setActiveHotspot(null)}
         >
-          <fog attach="fog" args={["#0B0C0E", 10, 26]} />
+          <fog attach="fog" args={["#101827", 10, 26]} />
           <ambientLight intensity={0.48} />
           <directionalLight position={[6, 9, 6]} intensity={1.15} color="#FFF8EB" />
           <directionalLight position={[-6, 4, -4]} intensity={0.45} color="#94A3B8" />
@@ -177,7 +177,7 @@ export default function Hero3DStage() {
                   );
                 }}
                 aria-label={spot.title}
-                className="group relative flex items-center justify-center w-7 h-7 rounded-full border border-[#F5A623]/70 bg-[#0B0C0E]/90 backdrop-blur-md shadow-[0_0_18px_rgba(245,166,35,0.45)] transition-transform duration-200 hover:scale-110 cursor-pointer"
+                className="group relative flex items-center justify-center w-7 h-7 rounded-full border border-[#F5A623]/70 bg-[#101827]/90 backdrop-blur-md shadow-[0_0_18px_rgba(245,166,35,0.45)] transition-transform duration-200 hover:scale-110 cursor-pointer"
               >
                 <span className="absolute inset-0 rounded-full bg-[#F5A623]/30 animate-ping" />
                 <span className="w-2.5 h-2.5 rounded-full bg-[#F5A623]" />
@@ -186,7 +186,7 @@ export default function Hero3DStage() {
               {isOpen && (
                 <div
                   onClick={(event) => event.stopPropagation()}
-                  className="absolute left-9 top-1/2 -translate-y-1/2 w-56 p-3.5 rounded-lg bg-[#16181D]/92 backdrop-blur-md border border-[#F5A623]/35 shadow-2xl text-left pointer-events-auto"
+                  className="absolute left-9 top-1/2 -translate-y-1/2 w-56 p-3.5 rounded-lg bg-[#1A2535]/92 backdrop-blur-md border border-[#F5A623]/35 shadow-2xl text-left pointer-events-auto"
                 >
                   <div className="flex items-center justify-between gap-2 mb-1">
                     <span className="text-[10px] tracking-[0.16em] uppercase font-semibold text-[#F5A623]">
@@ -203,7 +203,7 @@ export default function Hero3DStage() {
         })}
       </div>
 
-      <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#16181D]/75 backdrop-blur-md border border-white/10 text-[10px] tracking-[0.16em] uppercase text-white/55">
+      <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#1A2535]/75 backdrop-blur-md border border-white/10 text-[10px] tracking-[0.16em] uppercase text-white/55">
         <span className="w-1.5 h-1.5 rounded-full bg-[#F5A623]" />
         Drag to Orbit · Tap Pins to Explore
       </div>

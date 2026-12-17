@@ -2,25 +2,25 @@
 
 :root {
   --font-size: 16px;
-  --background: #0B0C0E;
+  --background: #101827;
   --foreground: #F5F5F0;
-  --card: #16181D;
+  --card: #1A2535;
   --card-foreground: #F5F5F0;
-  --popover: #16181D;
+  --popover: #1A2535;
   --popover-foreground: #F5F5F0;
   --primary: #F5A623;
-  --primary-foreground: #0B0C0E;
-  --secondary: #1A1A1A;
+  --primary-foreground: #101827;
+  --secondary: #202B3A;
   --secondary-foreground: #F5F5F0;
-  --muted: #1E1E1E;
+  --muted: #253244;
   --muted-foreground: #888880;
   --accent: #F5A623;
-  --accent-foreground: #0B0C0E;
+  --accent-foreground: #101827;
   --destructive: #d4183d;
   --destructive-foreground: #ffffff;
   --border: rgba(240, 165, 0, 0.15);
   --input: transparent;
-  --input-background: #111111;
+  --input-background: #141E2D;
   --switch-background: #333333;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
@@ -35,31 +35,31 @@
   --sidebar-foreground: #F5F5F0;
   --sidebar-primary: #F0A500;
   --sidebar-primary-foreground: #080808;
-  --sidebar-accent: #1A1A1A;
+  --sidebar-accent: #202B3A;
   --sidebar-accent-foreground: #F5F5F0;
   --sidebar-border: rgba(240, 165, 0, 0.15);
   --sidebar-ring: rgba(240, 165, 0, 0.5);
 }
 
 .dark {
-  --background: #0B0C0E;
+  --background: #101827;
   --foreground: #F5F5F0;
-  --card: #16181D;
+  --card: #1A2535;
   --card-foreground: #F5F5F0;
-  --popover: #16181D;
+  --popover: #1A2535;
   --popover-foreground: #F5F5F0;
   --primary: #F5A623;
-  --primary-foreground: #0B0C0E;
-  --secondary: #1A1A1A;
+  --primary-foreground: #101827;
+  --secondary: #202B3A;
   --secondary-foreground: #F5F5F0;
-  --muted: #1E1E1E;
+  --muted: #253244;
   --muted-foreground: #888880;
   --accent: #F5A623;
-  --accent-foreground: #0B0C0E;
+  --accent-foreground: #101827;
   --destructive: oklch(0.396 0.141 25.723);
   --destructive-foreground: oklch(0.637 0.237 25.331);
   --border: rgba(240, 165, 0, 0.15);
-  --input: #111111;
+  --input: #141E2D;
   --ring: rgba(240, 165, 0, 0.5);
   --font-weight-medium: 500;
   --font-weight-normal: 400;
@@ -72,7 +72,7 @@
   --sidebar-foreground: #F5F5F0;
   --sidebar-primary: #F0A500;
   --sidebar-primary-foreground: #080808;
-  --sidebar-accent: #1A1A1A;
+  --sidebar-accent: #202B3A;
   --sidebar-accent-foreground: #F5F5F0;
   --sidebar-border: rgba(240, 165, 0, 0.15);
   --sidebar-ring: rgba(240, 165, 0, 0.5);
